@@ -1,0 +1,90 @@
+let vid;
+let inverted = false;
+let loaded = false;
+
+function setup() {
+  createCanvas(720, 720);
+
+  vid = createVideo("portal.mp4", videoLoaded);
+
+  vid.size(720, 720);
+  vid.loop();
+  vid.hide();
+
+  // allow autoplay
+  vid.volume(0);
+}
+
+
+function videoLoaded() {
+
+  loaded = true;
+
+  // start playing immediately
+  vid.play();
+
+}
+
+
+
+function draw() {
+
+  background(0);
+
+
+  if (!loaded) {
+
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(30);
+    text(
+      "clIcK tHe fRaCtaL wORld...",
+      width / 2,
+      height / 2
+    );
+
+    return;
+
+  }
+
+
+  image(
+    vid,
+    0,
+    0,
+    width,
+    height
+  );
+
+
+  if (inverted) {
+
+    filter(INVERT);
+
+  }
+
+}
+
+
+
+function mousePressed() {
+
+  inverted = !inverted;
+
+
+  // turn sound back on after user interaction
+  vid.volume(1);
+
+
+  if (inverted) {
+
+    // slower = deeper sound
+    vid.speed(0.6);
+
+  } else {
+
+    vid.speed(1);
+
+  }
+
+}
